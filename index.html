@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুধু মাত্র মুন্তাহারের জন্য 💌</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bengali: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        roseSoft: '#FFE4EC',
+                        blush: '#FADADD',
+                        burgundy: '#6D1A36',
+                        crimson: '#9E1B42',
+                        warmCream: '#FFF9F6',
+                        goldAccent: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, #FFF9F6 0%, #FFE4EC 45%, #F8D3E0 100%);
+            color: #4A1525;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 35px rgba(109, 26, 54, 0.08);
+        }
+
+        /* Glowing CTA Button */
+        .glow-btn {
+            background: linear-gradient(135deg, #9E1B42 0%, #6D1A36 100%);
+            box-shadow: 0 8px 25px rgba(158, 27, 66, 0.35), 0 0 0 0 rgba(158, 27, 66, 0.4);
+            animation: pulseGlow 2.8s infinite;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glow-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(158, 27, 66, 0.45);
+        }
+        .glow-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 8px 25px rgba(158, 27, 66, 0.35), 0 0 0 0 rgba(158, 27, 66, 0.4); }
+            70% { box-shadow: 0 8px 25px rgba(158, 27, 66, 0.35), 0 0 0 12px rgba(158, 27, 66, 0); }
+            100% { box-shadow: 0 8px 25px rgba(158, 27, 66, 0.35), 0 0 0 0 rgba(158, 27, 66, 0); }
+        }
+
+        /* Background Floating Hearts & Bokeh Orbs */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: driftUp linear infinite;
+        }
+        @keyframes driftUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+        .bokeh-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(45px);
+            opacity: 0.45;
+            animation: floatOrb ease-in-out infinite alternate;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -35px) scale(1.15); }
+        }
+
+        /* Interactive Secret Envelope */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.6s ease 0.15s;
+        }
+        .envelope-wrapper.open .letter-content {
+            max-height: 700px;
+            opacity: 1;
+        }
+        .wax-seal {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            transform: scale(0.75) rotate(-12deg);
+            opacity: 0.4;
+        }
+        .envelope-flap {
+            transition: transform 0.6s ease;
+            transform-origin: top center;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            opacity: 0.25;
+        }
+
+        /* Heart Burst Animation */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.5rem;
+            animation: burstFly 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burstFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.4) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Install Guide Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-open .accordion-content {
+            max-height: 500px;
+        }
+        .accordion-open .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-bengali relative selection:bg-crimson selection:text-white">
+
+    <!-- Animated Background Layer -->
+    <div class="bg-canvas" id="bgCanvas">
+        <!-- Soft Bokeh Orbs -->
+        <div class="bokeh-orb w-72 h-72 bg-pink-300 top-10 -left-16" style="animation-duration: 9s;"></div>
+        <div class="bokeh-orb w-80 h-80 bg-rose-200 top-1/3 -right-20" style="animation-duration: 12s;"></div>
+        <div class="bokeh-orb w-64 h-64 bg-amber-100 bottom-20 left-1/4" style="animation-duration: 10s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-24">
+
+        <!-- 1. Hero Section -->
+        <section class="text-center pt-6 pb-12 sm:pt-12 sm:pb-16">
+            <!-- Glowing Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-goldAccent/40 text-burgundy text-sm sm:text-base font-medium mb-6 shadow-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-crimson"></span>
+                </span>
+                শুধু মাত্র মুন্তাহারের জন্য 💌
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-3xl sm:text-5xl font-bold text-burgundy leading-snug sm:leading-tight mb-5">
+                তোমার জন্য আমার ভালোবাসার উপহার, <span class="text-crimson underline decoration-goldAccent/60 decoration-wavy underline-offset-8">মুন্তাহার</span>
+            </h1>
+
+            <!-- Heartfelt Subtitle -->
+            <p class="text-base sm:text-lg text-burgundy/80 max-w-lg mx-auto leading-relaxed mb-9">
+                যে কথাগুলো মুখে বলতে পারিনি, সেই সব মনের কথা জমে আছে এই ছোট্ট অ্যাপটিতে।
+            </p>
+
+            <!-- Primary CTA Download Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="valobasar.apk" download="valobasar.apk"
+                   class="glow-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-white font-semibold text-lg tracking-wide">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>অ্যাপটি ডাউনলোড করো ❤️</span>
+                </a>
+            </div>
+
+            <!-- Scroll to Secret Envelope -->
+            <div class="mt-8">
+                <a href="#secret-letter" onclick="openEnvelopeFromLink(event)"
+                   class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-crimson hover:text-burgundy transition-colors">
+                    <span>নিচে একটি গোপন চিঠি আছে, খুলে দেখো</span>
+                    <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Interactive Secret Envelope -->
+        <section id="secret-letter" class="mb-14">
+            <div class="text-center mb-5">
+                <h2 class="text-2xl sm:text-3xl font-bold text-burgundy">একটি ছোট্ট গোপন চিঠি</h2>
+                <p class="text-sm text-burgundy/70 mt-1">খামটি খুলতে নিচের হার্ট সিলটিতে ট্যাপ করো</p>
+            </div>
+
+            <div class="envelope-wrapper glass-card rounded-3xl overflow-hidden border border-white/90 shadow-xl" id="envelopeCard">
+                <!-- Sealed Header (Clickable) -->
+                <div onclick="toggleEnvelope()" role="button" tabindex="0" aria-label="গোপন চিঠি খোলো"
+                     class="relative cursor-pointer p-8 sm:p-10 text-center bg-gradient-to-b from-roseSoft/70 to-white/40 select-none">
+                    <!-- Decorative Top Flap Line -->
+                    <div class="envelope-flap absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-pink-200/40 to-transparent border-b border-pink-200/60 pointer-events-none"></div>
+
+                    <!-- Wax Heart Seal -->
+                    <div class="wax-seal relative z-10 mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-crimson to-burgundy shadow-lg flex items-center justify-center border-2 border-goldAccent/70 hover:scale-105 transition-transform">
+                        <svg class="w-10 h-10 text-roseSoft drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+
+                    <p id="envelopeHint" class="mt-4 text-burgundy font-medium text-base">
+                        চিঠিটি খুলতে এখানে ক্লিক করো 💌
+                    </p>
+                </div>
+
+                <!-- Revealed Love Letter -->
+                <div class="letter-content bg-warmCream/80 px-6 sm:px-10">
+                    <div class="py-7 border-t border-pink-200/70 text-center sm:text-left space-y-4">
+                        <p class="text-lg font-semibold text-crimson">প্রিয় মুন্তাহার,</p>
+                        <p class="text-burgundy/90 leading-relaxed text-base sm:text-lg">
+                            জানি না কতটুকু গুছিয়ে বলতে পারব, কিন্তু তুমি আমার জীবনের সেই বিশেষ মানুষ, যার জন্য প্রতিদিন নতুন করে হাসতে ইচ্ছে করে। তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার কাছে অমূল্য।
+                        </p>
+                        <p class="text-burgundy/90 leading-relaxed text-base sm:text-lg">
+                            অনেক কথা জমে আছে মনের ভেতর, যা হয়তো সামনাসামনি বলতে গেলে লজ্জা লাগে। তাই শুধু তোমার জন্যই এই ছোট্ট অ্যাপটি বানিয়েছি। সময় করে একটু খুলে দেখো, প্রতিটি শব্দে শুধু তোমার কথাই লেখা আছে।
+                        </p>
+                        <p class="text-right font-semibold text-burgundy pt-2">
+                            — ইতি, শুধুই তোমার ❤️
+                        </p>
+
+                        <!-- Secondary Download Button -->
+                        <div class="pt-5 text-center">
+                            <a href="valobasar.apk" download="valobasar.apk"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-crimson text-white font-medium hover:bg-burgundy transition-colors shadow-md">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span>ডাউনলোড করো ❤️</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. App Preview / Features -->
+        <section class="mb-14">
+            <div class="text-center mb-7">
+                <h2 class="text-2xl sm:text-3xl font-bold text-burgundy">এই অ্যাপে যা আছে</h2>
+                <div class="w-16 h-1 bg-goldAccent/60 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-roseSoft flex items-center justify-center text-crimson shadow-inner">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-burgundy mb-2">আমার মনের কথা</h3>
+                    <p class="text-sm text-burgundy/80 leading-relaxed">
+                        সব না-বলা অনুভূতি ও ভালোবাসার চিঠি।
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-roseSoft flex items-center justify-center text-crimson shadow-inner">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-burgundy mb-2">আমাদের স্মৃতি</h3>
+                    <p class="text-sm text-burgundy/80 leading-relaxed">
+                        তোমার প্রতি আমার ভালোবাসার বিশেষ মুহূর্তগুলো।
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-roseSoft flex items-center justify-center text-crimson shadow-inner">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-burgundy mb-2">শুধু তোমার জন্য</h3>
+                    <p class="text-sm text-burgundy/80 leading-relaxed">
+                        এটি অন্য কারও জন্য নয়, শুধুমাত্র মুন্তাহারের জন্য তৈরি।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Simple APK Install Guide (Collapsible) -->
+        <section class="mb-12">
+            <div class="glass-card rounded-2xl overflow-hidden" id="installGuide">
+                <button type="button" onclick="toggleInstallGuide()"
+                        class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-crimson/10 text-crimson flex items-center justify-center font-bold text-sm">📱</span>
+                        <span class="text-lg font-bold text-burgundy">কীভাবে ইনস্টল করবে</span>
+                    </div>
+                    <svg class="accordion-icon w-5 h-5 text-burgundy transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+
+                <div class="accordion-content">
+                    <div class="px-6 pb-6 pt-1 border-t border-pink-200/50 space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-crimson text-white text-sm font-bold flex items-center justify-center mt-0.5">১</span>
+                            <p class="text-burgundy/90 text-sm sm:text-base leading-relaxed">
+                                উপরের ডাউনলোড বাটনে ট্যাপ করে <code class="px-1.5 py-0.5 rounded bg-roseSoft text-crimson font-semibold">valobasar.apk</code> ফাইলটি ডাউনলোড করো।
+                            </p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-crimson text-white text-sm font-bold flex items-center justify-center mt-0.5">২</span>
+                            <p class="text-burgundy/90 text-sm sm:text-base leading-relaxed">
+                                ডাউনলোড শেষে ফাইলটিতে ক্লিক করো এবং অনুমতি চাইলে <span class="font-semibold text-burgundy">'Install from Unknown Sources'</span> চালু করো।
+                            </p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-crimson text-white text-sm font-bold flex items-center justify-center mt-0.5">৩</span>
+                            <p class="text-burgundy/90 text-sm sm:text-base leading-relaxed">
+                                <span class="font-semibold text-burgundy">'Install'</span> এ ট্যাপ করে অ্যাপটি খুলে আমার মনের কথাগুলো পড়ে নিও।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Footer -->
+        <footer class="text-center pt-4 pb-6">
+            <p class="text-sm sm:text-base font-medium text-burgundy/80">
+                সবটুকু ভালোবাসা দিয়ে তৈরি — শুধুই তোমার জন্য ❤️
+            </p>
+        </footer>
+    </main>
+
+    <!-- 5. Floating "Send Love" Surprise Button -->
+    <button id="loveBurstBtn" type="button"
+            class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-crimson to-burgundy text-white text-sm sm:text-base font-semibold shadow-xl border border-white/40 hover:scale-105 active:scale-95 transition-transform">
+        <span>একটু ভালোবাসা পাঠাও ❤️</span>
+    </button>
+
+    <script>
+        // 1. Generate subtle floating background hearts
+        (function createBackgroundHearts() {
+            const canvas = document.getElementById('bgCanvas');
+            const symbols = ['❤️', '💖', '💗', '✨', '🌸'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (12 + Math.random() * 16) + 'px';
+                el.style.animationDuration = (12 + Math.random() * 14) + 's';
+                el.style.animationDelay = (Math.random() * 12) + 's';
+                canvas.appendChild(el);
+            }
+        })();
+
+        // 2. Toggle Secret Envelope
+        function toggleEnvelope() {
+            const card = document.getElementById('envelopeCard');
+            const hint = document.getElementById('envelopeHint');
+            const isOpen = card.classList.toggle('open');
+            hint.textContent = isOpen ? 'চিঠিটি বন্ধ করতে আবার ট্যাপ করো' : 'চিঠিটি খুলতে এখানে ক্লিক করো 💌';
+        }
+
+        function openEnvelopeFromLink(event) {
+            event.preventDefault();
+            const section = document.getElementById('secret-letter');
+            const card = document.getElementById('envelopeCard');
+            const hint = document.getElementById('envelopeHint');
+
+            section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (!card.classList.contains('open')) {
+                setTimeout(() => {
+                    card.classList.add('open');
+                    hint.textContent = 'চিঠিটি বন্ধ করতে আবার ট্যাপ করো';
+                }, 450);
+            }
+        }
+
+        // 3. Toggle Install Guide Accordion
+        function toggleInstallGuide() {
+            document.getElementById('installGuide').classList.toggle('accordion-open');
+        }
+
+        // Open install guide by default on larger screens
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth >= 640) {
+                document.getElementById('installGuide').classList.add('accordion-open');
+            }
+        });
+
+        // 4. Floating "Send Love" Heart Burst Surprise
+        document.getElementById('loveBurstBtn').addEventListener('click', function (e) {
+            const rect = this.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const hearts = ['❤️', '💖', '💕', '💘', '💗', '💓'];
+
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'burst-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = originX + 'px';
+                heart.style.top = originY + 'px';
+
+                const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+                const distance = 80 + Math.random() * 110;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 60;
+                const rot = (Math.random() - 0.5) * 60 + 'deg';
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.setProperty('--rot', rot);
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1250);
+            }
+        });
+    </script>
+</body>
+</html>
